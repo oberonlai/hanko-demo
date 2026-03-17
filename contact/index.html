@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v6.0.5"><title>Contact — Hanko</title><meta name="description" content="Reach out to Hanko to begin a client engagement or request more information about our services."><meta property="og:title" content="Contact — Hanko"><meta property="og:type" content="website"><meta property="og:description" content="Reach out to Hanko to begin a client engagement or request more information about our services."><meta property="og:site_name" content="Hanko"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Contact — Hanko"><meta name="twitter:description" content="Reach out to Hanko to begin a client engagement or request more information about our services."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&family=Zen+Antique&display=swap" rel="stylesheet"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/hanko-demo/_astro/ClientRouter.astro_astro_type_script_index_0_lang.dCgXWPqR.js"></script><link rel="stylesheet" href="/hanko-demo/_astro/BaseLayout.BwWbvIXz.css"></head> <body> <div class="site-grain"></div> <div class="site-aura"></div> <div aria-hidden="true" class="site-transition"> <span></span> <span></span> <span></span> </div> <nav class="site-nav"> <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-8"> <a href="/hanko-demo" class="brand-mark"> <span class="brand-mark__seal">判</span> <span class="flex flex-col"> <span class="brand-mark__eyebrow">Corporate Theme</span> <span class="brand-mark__name">Hanko</span> </span> </a> <div class="hidden items-center gap-7 lg:flex"> <a href="/hanko-demo/" class="nav-link"> Home </a><a href="/hanko-demo/services" class="nav-link"> Services </a><a href="/hanko-demo/about" class="nav-link"> About </a><a href="/hanko-demo/contact" class="nav-link"> Contact </a> </div> <div class="hidden items-center gap-3 lg:flex"> <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"> <span>Theme</span> </button> <a href="/hanko-demo/contact" class="button button--primary">Start a Project</a> </div> <button id="mobile-menu-toggle" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--surface)] text-[var(--text-primary)] lg:hidden" aria-label="Toggle menu" aria-expanded="false"> <svg class="hamburger-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> <svg class="close-icon hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"> <path d="M6 6l12 12M18 6L6 18"></path> </svg> </button> </div> <div id="mobile-menu" class="hidden border-t border-[var(--border-color)] lg:hidden"> <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 lg:px-8"> <a href="/hanko-demo/" class="mobile-nav-link"> Home </a><a href="/hanko-demo/services" class="mobile-nav-link"> Services </a><a href="/hanko-demo/about" class="mobile-nav-link"> About </a><a href="/hanko-demo/contact" class="mobile-nav-link"> Contact </a> <div class="mt-2 flex gap-3"> <button type="button" class="theme-toggle justify-center" data-theme-toggle>Theme</button> <a href="/hanko-demo/contact" class="button button--primary flex-1 justify-center">Contact</a> </div> </div> </div> </nav> <script type="module">function o(){const e=document.getElementById("mobile-menu-toggle"),n=document.getElementById("mobile-menu");if(!e||!n||e.dataset.bound==="true")return;const s=e.querySelector(".hamburger-icon"),i=e.querySelector(".close-icon");e.dataset.bound="true",e.addEventListener("click",()=>{const t=!n.classList.contains("hidden");n.classList.toggle("hidden",t),e.setAttribute("aria-expanded",String(!t)),s?.classList.toggle("hidden",!t),i?.classList.toggle("hidden",t)})}document.addEventListener("astro:page-load",o);o();</script> <main>   <section class="page-shell page-shell--hero"> <div data-reveal> <p class="eyebrow">Get in Touch</p> <h1 class="section-title mt-3">Begin your<br>engagement.</h1> <p class="section-copy mt-5">
+We respond to all inquiries within two business days. New engagements are accepted on a rolling quarterly basis, subject to capacity.
+</p> </div> </section>  <section class="page-shell"> <div class="contact-grid"> <!-- Contact form. --> <div class="contact-block" data-reveal> <div class="contact-block__inner"> <p class="eyebrow">Send a Message</p> <form class="contact-form mt-5" novalidate> <div class="grid gap-4 sm:grid-cols-2"> <div class="form-field"> <label for="contact-name" class="form-label">Full Name</label> <input type="text" id="contact-name" name="name" class="form-input" placeholder="Kenji Yamada" required autocomplete="name"> </div> <div class="form-field"> <label for="contact-org" class="form-label">Organization</label> <input type="text" id="contact-org" name="organization" class="form-input" placeholder="Seiwa Group" autocomplete="organization"> </div> </div> <div class="form-field"> <label for="contact-email" class="form-label">Email Address</label> <input type="email" id="contact-email" name="email" class="form-input" placeholder="k.yamada@example.com" required autocomplete="email"> </div> <div class="form-field"> <label for="contact-service" class="form-label">Area of Interest</label> <select id="contact-service" name="service" class="form-input"> <option value="">Select a service area</option> <option value="strategic-advisory">Strategic Advisory</option> <option value="operations">Operations & Systems</option> <option value="digital-transformation">Digital Transformation</option> <option value="other">General Inquiry</option> </select> </div> <div class="form-field"> <label for="contact-message" class="form-label">Your Situation</label> <textarea id="contact-message" name="message" class="form-textarea" placeholder="Briefly describe the challenge you are facing and what kind of outcome you are hoping for..." required></textarea> </div> <button type="submit" class="button button--primary w-full justify-center" id="contact-submit">
+Submit Application
+</button> </form> </div> </div> <!-- Office location + direct contacts. --> <div class="flex flex-col gap-4" data-reveal> <div class="contact-block"> <div class="contact-block__inner space-y-4"> <p class="eyebrow">Office Location</p> <div class="space-y-1"> <p class="font-serif text-xl text-[var(--text-primary)]">Tokyo</p> <p class="text-sm text-[var(--text-secondary)]">Marunouchi, Tokyo 100-0005</p> </div> <div class="border-t border-[var(--border-color)] pt-4 space-y-2"> <div class="flex items-center gap-3"> <span class="eyebrow">Email</span> <a href="mailto:hello@hanko-theme.example" class="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--seal)]"> hello@hanko-theme.example </a> </div> <div class="flex items-center gap-3"> <span class="eyebrow">Phone</span> <a href="tel:+813-0000-0000" class="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--seal)]"> +81 3-0000-0000 </a> </div> </div> </div> </div> <div class="contact-block"> <div class="contact-block__inner"> <p class="eyebrow">Engagement Process</p> <ol class="mt-4 space-y-3"> <li class="flex items-start gap-3"> <span class="stamp-mark flex-shrink-0 text-sm">01</span> <p class="pt-1 text-sm leading-6 text-[var(--text-secondary)]">Submit your application below.</p> </li><li class="flex items-start gap-3"> <span class="stamp-mark flex-shrink-0 text-sm">02</span> <p class="pt-1 text-sm leading-6 text-[var(--text-secondary)]">We review and respond within two business days.</p> </li><li class="flex items-start gap-3"> <span class="stamp-mark flex-shrink-0 text-sm">03</span> <p class="pt-1 text-sm leading-6 text-[var(--text-secondary)]">A 30-minute discovery call to assess fit.</p> </li><li class="flex items-start gap-3"> <span class="stamp-mark flex-shrink-0 text-sm">04</span> <p class="pt-1 text-sm leading-6 text-[var(--text-secondary)]">Formal engagement proposal delivered within one week.</p> </li> </ol> </div> </div> <!-- Map placeholder / office image. --> <div class="relative overflow-hidden rounded-2xl border border-[var(--border-color)]" style="min-height: 12rem; background: linear-gradient(145deg, var(--bg-secondary), color-mix(in srgb, var(--bg-secondary) 55%, var(--gold-soft) 45%));"> <div class="absolute inset-0 flex items-center justify-center"> <span class="font-display text-8xl text-[var(--text-primary)] select-none" style="font-family: var(--font-display); opacity: 0.08;">
+東
+</span> </div> <div class="absolute inset-x-0 bottom-0 p-4"> <p class="eyebrow">Tokyo Office</p> <p class="mt-1 text-xs text-[var(--text-muted)]">Marunouchi, Tokyo 100-0005</p> </div> </div> </div> </div> </section>  </main> <footer class="site-footer"> <div class="mx-auto max-w-7xl px-6 py-16 lg:px-8"> <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]"> <div class="space-y-5"> <div class="brand-mark"> <span class="brand-mark__seal">判</span> <div> <p class="brand-mark__name text-4xl">Hanko</p> <p class="brand-mark__eyebrow mt-1">Japanese corporate authority, stamped in code.</p> </div> </div> <p class="max-w-xl text-base leading-8 text-[var(--text-secondary)]"> Hanko is designed for boutique firms, advisory practices, and professional studios that need a corporate web presence with warmth and precision. The theme references Japanese stationery aesthetics — disciplined grids, stamp marks, and parchment tones that feel assured without being cold. </p> <div class="flex flex-wrap gap-4 text-sm"> <a href="mailto:hello@hanko-theme.example" class="text-[var(--text-muted)] transition-colors hover:text-[var(--seal)]"> hello@hanko-theme.example </a> <span class="text-[var(--border-color)]">·</span> <span class="text-[var(--text-muted)]">Tokyo / New York / Remote</span> </div> </div> <div class="flex flex-col gap-6 lg:items-end"> <nav class="flex flex-wrap gap-4 lg:justify-end" aria-label="Footer navigation"> <a href="/hanko-demo/services" class="nav-link !pb-0 !text-[0.70rem] !tracking-[0.28em]"> Services </a><a href="/hanko-demo/about" class="nav-link !pb-0 !text-[0.70rem] !tracking-[0.28em]"> About </a><a href="/hanko-demo/contact" class="nav-link !pb-0 !text-[0.70rem] !tracking-[0.28em]"> Contact </a> </nav> <div class="corp-panel w-full"> <div class="corp-panel__inner"> <p class="eyebrow">Ready to engage?</p> <h2 class="mt-3 font-serif text-3xl leading-tight text-[var(--text-primary)]">
+Let's work with the precision a good signature deserves.
+</h2> <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]">
+Hanko is built for firms that take their web presence as seriously as their client relationships.
+</p> <a href="/hanko-demo/contact" class="button button--primary mt-5">Begin Engagement</a> </div> </div> <p class="text-sm text-[var(--text-muted)]">
+&copy; 2026 Hanko. All rights reserved.
+</p> </div> </div> </div> </footer> <script>
+      (() => {
+        const STORAGE_KEY = 'hanko-theme';
+
+        const applyTheme = (mode) => {
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.style.colorScheme = mode;
+        };
+
+        const resolveTheme = () => {
+          const stored = window.localStorage.getItem(STORAGE_KEY);
+          if (stored === 'light' || stored === 'dark') return stored;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+
+        const bindThemeToggle = () => {
+          const toggles = document.querySelectorAll('[data-theme-toggle]');
+          toggles.forEach((toggle) => {
+            if (toggle instanceof HTMLButtonElement && toggle.dataset.bound !== 'true') {
+              toggle.dataset.bound = 'true';
+              toggle.addEventListener('click', () => {
+                const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                window.localStorage.setItem(STORAGE_KEY, next);
+                applyTheme(next);
+              });
+            }
+          });
+        };
+
+        const bindTransitions = () => {
+          const seam = document.querySelector('.site-transition');
+          if (!seam || seam.dataset.bound === 'true') return;
+          seam.dataset.bound = 'true';
+
+          document.addEventListener('astro:before-preparation', () => {
+            seam.classList.add('is-active');
+          });
+
+          document.addEventListener('astro:after-swap', () => {
+            window.setTimeout(() => seam.classList.remove('is-active'), 160);
+          });
+        };
+
+        const bindReveal = () => {
+          const targets = document.querySelectorAll('[data-reveal]');
+          if (!targets.length) return;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14 },
+          );
+          targets.forEach((target) => observer.observe(target));
+        };
+
+        const init = () => {
+          applyTheme(resolveTheme());
+          bindThemeToggle();
+          bindTransitions();
+          bindReveal();
+        };
+
+        document.addEventListener('astro:page-load', init);
+        document.addEventListener('astro:after-swap', init);
+        init();
+      })();
+    </script> </body> </html> <script type="module" src="/hanko-demo/_astro/contact.astro_astro_type_script_index_0_lang.Dra74KhE.js"></script>
