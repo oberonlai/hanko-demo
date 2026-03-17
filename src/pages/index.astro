@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  company,
+  footerLinks,
+  heroStats,
+  navLinks,
+  processSteps,
+  services,
+  siteDescription,
+  siteName,
+  testimonial,
+  trustClients,
+} from '../data/site';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (href: string) => href === '/' ? `${baseUrl}/` : `${baseUrl}/${href.replace(/^\//, '')}`;
+---
+
+<BaseLayout
+  title="Hanko Corporate Theme"
+  description={siteDescription}
+  navLinks={navLinks}
+  footerLinks={footerLinks}
+  siteName={siteName}
+>
+  <!-- Hero: split layout with editorial statement + seal panel. -->
+  <section class="page-shell page-shell--hero">
+    <div class="corp-panel seal-intro" id="hero-panel">
+      <div class="corp-panel__inner">
+        <div class="space-y-6">
+          <p class="eyebrow">{company.kanji} / Corporate Theme</p>
+          <h1 class="section-title">{company.lead}</h1>
+          <p class="section-copy">{company.summary}</p>
+          <div class="flex flex-wrap gap-3">
+            <a href={withBase('/services')} class="button button--primary">Explore Services</a>
+            <a href={withBase('/about')} class="button button--ghost">About the Firm</a>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {heroStats.map((stat) => (
+              <article class="corp-stat" data-reveal>
+                <strong>{stat.value}</strong>
+                <span class="mt-1 block text-sm leading-6 text-[var(--text-secondary)]">{stat.label}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Seal portrait panel. -->
+          <div
+            class="relative overflow-hidden rounded-xl border border-[var(--border-color)]"
+            style="min-height: 20rem; background: linear-gradient(145deg, color-mix(in srgb, var(--bg-secondary) 70%, var(--seal-soft) 30%), var(--bg-secondary));"
+          >
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span
+                class="font-display text-[10rem] leading-none text-[var(--seal)] opacity-10 select-none"
+                style="font-family: var(--font-display);"
+              >
+                判
+              </span>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <p class="eyebrow">Engagement Note</p>
+              <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">{company.note}</p>
+              <p class="mt-3 text-xs uppercase tracking-[0.28em] text-[var(--text-muted)]">{company.location}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip: client names. -->
+  <section class="page-shell" aria-label="Client relationships">
+    <div data-reveal>
+      <p class="eyebrow mb-5">Trusted by leading organizations</p>
+      <div class="trust-strip">
+        {trustClients.map((client) => (
+          <span class="trust-item">{client}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services overview: 3-card bento row. -->
+  <section class="page-shell">
+    <div class="mb-8 max-w-4xl" data-reveal>
+      <p class="eyebrow">Core Services</p>
+      <h2 class="section-title section-title--medium">
+        Structured disciplines for organizational clarity.
+      </h2>
+    </div>
+    <div class="service-grid">
+      {services.map((service) => (
+        <article class="service-card" data-reveal>
+          <div class="service-card__inner h-full">
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-0.5 font-display text-2xl text-[var(--seal)]"
+                style="font-family: var(--font-display);"
+              >
+                {service.kanji}
+              </span>
+              <div>
+                <p class="eyebrow">Service</p>
+                <h3 class="mt-2 font-serif text-3xl text-[var(--text-primary)]">{service.title}</h3>
+              </div>
+            </div>
+            <p class="mt-4 text-base leading-8 text-[var(--text-secondary)]">{service.summary}</p>
+            <a href={withBase('/services')} class="button button--ghost mt-5 text-xs">
+              Learn More
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Process: 4-step stamp progression. -->
+  <section class="page-shell">
+    <div class="mb-8 max-w-4xl" data-reveal>
+      <p class="eyebrow">How We Work</p>
+      <h2 class="section-title section-title--medium">
+        A method refined over two decades of client engagements.
+      </h2>
+    </div>
+    <div class="grid gap-5 lg:grid-cols-2" data-reveal>
+      {processSteps.map((step) => (
+        <div class="process-step value-tile border border-[var(--border-color)] bg-[var(--surface)] p-5">
+          <span class="stamp-mark flex-shrink-0">{step.number}</span>
+          <div>
+            <h3 class="font-serif text-2xl text-[var(--text-primary)]">{step.title}</h3>
+            <p class="mt-2 text-base leading-7 text-[var(--text-secondary)]">{step.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Testimonial: paper-sheet inset. -->
+  <section class="page-shell">
+    <article class="corp-panel" data-reveal>
+      <div class="corp-panel__inner">
+        <div>
+          <p class="eyebrow">Client Perspective</p>
+          <blockquote class="mt-5 font-serif text-3xl leading-snug text-[var(--text-primary)] lg:text-4xl">
+            "{testimonial.quote}"
+          </blockquote>
+          <footer class="mt-6 text-sm uppercase tracking-[0.26em] text-[var(--text-muted)]">
+            {testimonial.author} &nbsp;/&nbsp; {testimonial.role}
+          </footer>
+        </div>
+        <div class="flex flex-col items-start gap-4">
+          <span
+            class="font-display text-8xl text-[var(--seal)] opacity-20 select-none"
+            style="font-family: var(--font-display);"
+          >
+            判
+          </span>
+          <div class="space-y-3">
+            <p class="eyebrow">Begin an engagement</p>
+            <a href={withBase('/contact')} class="button button--primary">Contact the Firm</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Newsletter / lead capture band. -->
+  <section class="page-shell">
+    <div class="corp-panel" data-reveal>
+      <div class="service-card__inner">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-xl">
+            <p class="eyebrow">Firm Dispatches</p>
+            <h2 class="mt-3 font-serif text-3xl text-[var(--text-primary)]">
+              Quarterly notes on strategy, transformation, and practice.
+            </h2>
+          </div>
+          <form class="flex w-full max-w-sm gap-2" onsubmit="return false;" novalidate>
+            <input
+              type="email"
+              placeholder="your@email.com"
+              class="form-input"
+              aria-label="Email address for firm dispatches"
+            />
+            <button type="submit" class="button button--primary flex-shrink-0">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  async function initHomeMotion() {
+    const { loadGsapWithScrollTrigger } = await import('../utils/animations');
+    const loaded = await loadGsapWithScrollTrigger();
+    if (!loaded) return;
+
+    const { gsap } = loaded;
+
+    // Seal impression intro: scale from 1.08 with opacity bloom.
+    const hero = document.getElementById('hero-panel');
+    if (hero) {
+      gsap.to(hero, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.9,
+        ease: 'power3.out',
+        clearProps: 'transform',
+      });
+
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.corp-panel__inner > *',
+          { opacity: 0, y: 22 },
+          { opacity: 1, y: 0, duration: 0.75, stagger: 0.10, ease: 'power3.out', delay: 0.3 },
+        );
+      }, hero);
+
+      document.addEventListener('astro:before-swap', () => ctx.revert(), { once: true });
+    }
+  }
+
+  document.addEventListener('astro:page-load', initHomeMotion);
+  initHomeMotion();
+</script>

@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  footerLinks,
+  navLinks,
+  processSteps,
+  services,
+  siteName,
+} from '../data/site';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (href: string) => href === '/' ? `${baseUrl}/` : `${baseUrl}/${href.replace(/^\//, '')}`;
+---
+
+<BaseLayout
+  title="Services"
+  description={`${siteName} provides strategic advisory, operations, and digital transformation services for leading organizations.`}
+  navLinks={navLinks}
+  footerLinks={footerLinks}
+  siteName={siteName}
+>
+  <!-- Services header. -->
+  <section class="page-shell page-shell--hero">
+    <div data-reveal>
+      <p class="eyebrow">What We Offer</p>
+      <h1 class="section-title mt-3">Disciplines for<br />lasting impact.</h1>
+      <p class="section-copy mt-5">
+        Each service is designed around a specific organizational challenge. We deliver strategy that holds under real conditions — not consulting theater.
+      </p>
+    </div>
+  </section>
+
+  <!-- Service cards with full detail. -->
+  <section class="page-shell">
+    <div class="grid gap-8">
+      {services.map((service, index) => (
+        <article class="service-card" data-reveal>
+          <div class="service-card__inner">
+            <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <span class="stamp-mark">{String(index + 1).padStart(2, '0')}</span>
+                  <span
+                    class="font-display text-3xl text-[var(--seal)]"
+                    style="font-family: var(--font-display);"
+                  >
+                    {service.kanji}
+                  </span>
+                </div>
+                <h2 class="section-title section-title--small">{service.title}</h2>
+                <p class="section-copy max-w-none">{service.summary}</p>
+                <div class="flex flex-wrap gap-2">
+                  {service.scope.map((item) => (
+                    <span class="rounded border border-[var(--border-color)] bg-[var(--surface)] px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="value-tile border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4">
+                  <p class="eyebrow">Expected Outcome</p>
+                  <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">{service.outcome}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="value-tile border border-[var(--border-color)] bg-[var(--surface)] p-4">
+                    <p class="eyebrow">Timeline</p>
+                    <p class="mt-1 font-serif text-xl text-[var(--text-primary)]">{service.timeline}</p>
+                  </div>
+                  <div class="value-tile border border-[var(--border-color)] bg-[var(--surface)] p-4">
+                    <p class="eyebrow">Ideal For</p>
+                    <p class="mt-1 text-xs leading-5 text-[var(--text-secondary)]">{service.idealClient}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Comparison / process overview. -->
+  <section class="page-shell">
+    <div class="mb-8" data-reveal>
+      <p class="eyebrow">Our Method</p>
+      <h2 class="section-title section-title--medium">Four phases. No shortcuts.</h2>
+    </div>
+    <div class="grid gap-4 lg:grid-cols-4">
+      {processSteps.map((step) => (
+        <div class="value-tile border border-[var(--border-color)] bg-[var(--surface)] p-5" data-reveal>
+          <span class="stamp-mark mb-4">{step.number}</span>
+          <h3 class="font-serif text-2xl text-[var(--text-primary)]">{step.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{step.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ / objections. -->
+  <section class="page-shell">
+    <div class="about-grid">
+      <div class="space-y-4" data-reveal>
+        <p class="eyebrow">Common Questions</p>
+        <h2 class="section-title section-title--small">Plainspoken answers.</h2>
+        {[
+          {
+            q: 'Do you work with companies outside Japan?',
+            a: 'Yes. We serve clients in Asia-Pacific, North America, and Europe. Most engagements are conducted in English and Japanese.',
+          },
+          {
+            q: 'What is your minimum engagement size?',
+            a: 'Discovery engagements begin at eight weeks. Larger transformation programs are scoped individually based on organizational complexity.',
+          },
+          {
+            q: 'Do you take equity or success-fee arrangements?',
+            a: 'On a selective basis for early-stage companies where strategic alignment is deep and the relationship is long-term.',
+          },
+          {
+            q: 'How do you handle confidentiality?',
+            a: 'All client relationships are confidential by default. We do not disclose client names or engagement details without explicit written consent.',
+          },
+        ].map((faq) => (
+          <details class="group value-tile border border-[var(--border-color)] bg-[var(--surface)] p-5">
+            <summary class="cursor-pointer font-mono text-sm uppercase tracking-[0.18em] text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+              {faq.q}
+            </summary>
+            <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <!-- Bottom CTA: feels like signing a form. -->
+      <div class="contact-block" data-reveal>
+        <div class="contact-block__inner h-full flex flex-col justify-between gap-6">
+          <div>
+            <p class="eyebrow">Begin an Engagement</p>
+            <h2 class="mt-4 font-serif text-3xl text-[var(--text-primary)]">
+              Apply to work with Hanko.
+            </h2>
+            <p class="mt-4 text-base leading-8 text-[var(--text-secondary)]">
+              We accept a limited number of new engagements each quarter. Use the contact form to describe your situation and we will respond within two business days.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href={withBase('/contact')} class="button button--primary">Submit an Application</a>
+            <a href={withBase('/about')} class="button button--ghost">Meet the Team</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  async function initServicesMotion() {
+    const { loadGsapWithScrollTrigger } = await import('../utils/animations');
+    const loaded = await loadGsapWithScrollTrigger();
+    if (!loaded) return;
+
+    const { gsap, ScrollTrigger } = loaded;
+
+    // Staggered document reveal for service cards.
+    document.querySelectorAll('.service-card[data-reveal]').forEach((card, index) => {
+      gsap.fromTo(
+        card,
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          delay: index * 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        },
+      );
+    });
+
+    // Process step stamp rotation.
+    document.querySelectorAll('.stamp-mark').forEach((mark) => {
+      gsap.fromTo(
+        mark,
+        { rotate: -4, opacity: 0 },
+        {
+          rotate: 0,
+          opacity: 1,
+          duration: 0.55,
+          ease: 'back.out(1.4)',
+          scrollTrigger: {
+            trigger: mark,
+            start: 'top 88%',
+            toggleActions: 'play none none none',
+          },
+        },
+      );
+    });
+
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }
+
+  document.addEventListener('astro:page-load', initServicesMotion);
+  initServicesMotion();
+</script>

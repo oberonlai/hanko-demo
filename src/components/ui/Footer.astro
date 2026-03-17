@@ -1,0 +1,84 @@
+---
+import { company } from '../../data/site';
+
+interface FooterLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  siteName?: string;
+  links?: FooterLink[];
+}
+
+const {
+  siteName = 'Hanko',
+  links = [],
+} = Astro.props;
+
+const year = new Date().getFullYear();
+
+function withBase(href: string): string {
+  if (/^(?:[a-z]+:)?\/\//i.test(href) || href.startsWith('#')) {
+    return href;
+  }
+  const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return href === '/' ? `${baseUrl}/` : `${baseUrl}/${href.replace(/^\//, '')}`;
+}
+---
+
+<footer class="site-footer">
+  <div class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+      <div class="space-y-5">
+        <div class="brand-mark">
+          <span class="brand-mark__seal">判</span>
+          <div>
+            <p class="brand-mark__name text-4xl">{siteName}</p>
+            <p class="brand-mark__eyebrow mt-1">Japanese corporate authority, stamped in code.</p>
+          </div>
+        </div>
+        <p class="max-w-xl text-base leading-8 text-[var(--text-secondary)]">
+          {company.summary}
+        </p>
+        <div class="flex flex-wrap gap-4 text-sm">
+          <a
+            href={`mailto:${company.contactEmail}`}
+            class="text-[var(--text-muted)] transition-colors hover:text-[var(--seal)]"
+          >
+            {company.contactEmail}
+          </a>
+          <span class="text-[var(--border-color)]">·</span>
+          <span class="text-[var(--text-muted)]">{company.location}</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6 lg:items-end">
+        <nav class="flex flex-wrap gap-4 lg:justify-end" aria-label="Footer navigation">
+          {links.map((link) => (
+            <a href={withBase(link.href)} class="nav-link !pb-0 !text-[0.70rem] !tracking-[0.28em]">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="corp-panel w-full">
+          <div class="corp-panel__inner">
+            <p class="eyebrow">Ready to engage?</p>
+            <h2 class="mt-3 font-serif text-3xl leading-tight text-[var(--text-primary)]">
+              Let's work with the precision a good signature deserves.
+            </h2>
+            <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]">
+              Hanko is built for firms that take their web presence as seriously as their client relationships.
+            </p>
+            <a href={withBase('/contact')} class="button button--primary mt-5">Begin Engagement</a>
+          </div>
+        </div>
+
+        <p class="text-sm text-[var(--text-muted)]">
+          &copy; {year} {siteName}. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

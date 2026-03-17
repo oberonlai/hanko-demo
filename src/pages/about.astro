@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  company,
+  companyTimeline,
+  companyValues,
+  footerLinks,
+  navLinks,
+  siteName,
+  team,
+  testimonial,
+} from '../data/site';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (href: string) => href === '/' ? `${baseUrl}/` : `${baseUrl}/${href.replace(/^\//, '')}`;
+---
+
+<BaseLayout
+  title="About"
+  description={`Meet the ${siteName} team — experienced advisors with two decades of practice across strategy, operations, and digital transformation.`}
+  navLinks={navLinks}
+  footerLinks={footerLinks}
+  siteName={siteName}
+>
+  <!-- About hero. -->
+  <section class="page-shell page-shell--hero">
+    <div class="about-grid">
+      <div data-reveal>
+        <p class="eyebrow">The Firm</p>
+        <h1 class="section-title mt-3">
+          A practice built on precision and trust.
+        </h1>
+        <p class="section-copy mt-5">
+          Hanko was founded on a single conviction: that good consulting means telling clients what they need to hear, not what they want to hear. Two decades later, that principle has not changed.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={withBase('/contact')} class="button button--primary">Work with Us</a>
+          <a href={withBase('/services')} class="button button--ghost">Our Services</a>
+        </div>
+      </div>
+
+      <!-- Symbolic seal composition. -->
+      <div
+        class="relative flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-color)]"
+        style="min-height: 18rem; background: linear-gradient(150deg, var(--bg-secondary), color-mix(in srgb, var(--bg-secondary) 60%, var(--seal-soft) 40%));"
+        data-reveal
+      >
+        <span
+          class="font-display text-[12rem] leading-none text-[var(--seal)] opacity-15 select-none"
+          style="font-family: var(--font-display);"
+        >
+          判
+        </span>
+        <div class="absolute inset-x-0 bottom-0 p-5">
+          <p class="eyebrow">{company.kanji}</p>
+          <p class="mt-1 text-sm text-[var(--text-secondary)]">{company.location}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company story / timeline. -->
+  <section class="page-shell">
+    <div class="mb-8" data-reveal>
+      <p class="eyebrow">Our History</p>
+      <h2 class="section-title section-title--medium">Twenty years of steady practice.</h2>
+    </div>
+    <div class="grid gap-4 lg:grid-cols-2">
+      {companyTimeline.map((entry) => (
+        <div class="value-tile border border-[var(--border-color)] bg-[var(--surface)] p-5" data-reveal>
+          <strong class="font-serif text-3xl text-[var(--seal)]">{entry.year}</strong>
+          <p class="mt-3 text-base leading-7 text-[var(--text-secondary)]">{entry.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Team grid with hover bio reveal. -->
+  <section class="page-shell">
+    <div class="mb-8" data-reveal>
+      <p class="eyebrow">The People</p>
+      <h2 class="section-title section-title--medium">Partners and principals.</h2>
+    </div>
+    <div class="team-grid">
+      {team.map((member) => (
+        <article class="team-card" data-reveal>
+          <div class="team-card__avatar" style={`background: linear-gradient(145deg, ${member.accentColor}, var(--bg-secondary));`}>
+            <div class="flex h-full w-full items-center justify-center">
+              <span
+                class="font-display text-6xl text-[var(--text-primary)] opacity-30 select-none"
+                style="font-family: var(--font-display);"
+              >
+                {member.initials}
+              </span>
+            </div>
+            <div class="team-card__hover-bio">
+              <p class="text-sm leading-6 text-[var(--text-secondary)]">{member.bio}</p>
+            </div>
+          </div>
+          <div class="service-card__inner">
+            <p class="eyebrow">{member.role}</p>
+            <h3 class="mt-2 font-serif text-2xl text-[var(--text-primary)]">{member.name}</h3>
+            <p class="mt-2 text-sm italic text-[var(--text-muted)]">"{member.strength}"</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Mission / values. -->
+  <section class="page-shell">
+    <div class="mb-8" data-reveal>
+      <p class="eyebrow">Operating Principles</p>
+      <h2 class="section-title section-title--medium">What we hold as non-negotiable.</h2>
+    </div>
+    <div class="values-grid">
+      {companyValues.map((value) => (
+        <article class="value-tile border border-[var(--border-color)] bg-[var(--surface)] p-6" data-reveal>
+          <span
+            class="block font-display text-4xl text-[var(--seal)] opacity-40"
+            style="font-family: var(--font-display);"
+          >
+            {value.kanji}
+          </span>
+          <h3 class="mt-3 font-serif text-2xl text-[var(--text-primary)]">{value.title}</h3>
+          <p class="mt-3 text-base leading-7 text-[var(--text-secondary)]">{value.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Expertise / credentials strip. -->
+  <section class="page-shell">
+    <div class="corp-panel" data-reveal>
+      <div class="corp-panel__inner">
+        <div>
+          <p class="eyebrow">Credentials</p>
+          <h2 class="mt-3 font-serif text-3xl text-[var(--text-primary)]">
+            Experience across every major sector.
+          </h2>
+          <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            {[
+              'Financial Services',
+              'Manufacturing',
+              'Technology',
+              'Healthcare',
+              'Retail & Consumer',
+              'Public Sector',
+            ].map((sector) => (
+              <div class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--gold)]"></span>
+                <span class="text-sm text-[var(--text-secondary)]">{sector}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Testimonial inset. -->
+        <div class="contact-block">
+          <div class="contact-block__inner h-full">
+            <p class="eyebrow">Client Voice</p>
+            <blockquote class="mt-4 font-serif text-xl leading-snug text-[var(--text-primary)]">
+              "{testimonial.quote}"
+            </blockquote>
+            <footer class="mt-5 text-xs uppercase tracking-[0.24em] text-[var(--text-muted)]">
+              {testimonial.author} — {testimonial.role}
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Culture / studio photo placeholder block. -->
+  <section class="page-shell">
+    <div
+      class="relative overflow-hidden rounded-2xl border border-[var(--border-color)]"
+      style="min-height: 22rem; background: linear-gradient(135deg, var(--bg-secondary) 0%, color-mix(in srgb, var(--bg-secondary) 50%, var(--gold-soft) 50%) 100%);"
+      data-reveal
+    >
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center">
+        <span
+          class="font-display text-[8rem] leading-none text-[var(--text-primary)] opacity-8 select-none"
+          style="font-family: var(--font-display); opacity: 0.08;"
+        >
+          判子
+        </span>
+        <div class="relative z-10">
+          <p class="eyebrow">Studio Culture</p>
+          <p class="mt-3 max-w-lg text-base leading-8 text-[var(--text-secondary)]">
+            We are a small firm by design. That constraint forces quality, keeps relationships direct, and ensures every engagement gets the attention it deserves.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA. -->
+  <section class="page-shell">
+    <div class="corp-panel" data-reveal>
+      <div class="service-card__inner">
+        <p class="eyebrow">Engage the Firm</p>
+        <h2 class="mt-3 font-serif text-4xl text-[var(--text-primary)]">
+          Ready to work with confidence?
+        </h2>
+        <p class="mt-4 max-w-2xl text-base leading-8 text-[var(--text-secondary)]">
+          We accept a limited number of new engagements each quarter to ensure every client receives the attention their situation requires.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={withBase('/contact')} class="button button--primary">Begin Your Engagement</a>
+          <a href={withBase('/services')} class="button button--ghost">Review Our Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  async function initAboutMotion() {
+    const { loadGsapWithScrollTrigger } = await import('../utils/animations');
+    const loaded = await loadGsapWithScrollTrigger();
+    if (!loaded) return;
+
+    const { gsap, ScrollTrigger } = loaded;
+
+    // Timeline entries stagger like papers laid onto a desk.
+    const timelineItems = document.querySelectorAll('.values-grid [data-reveal]');
+    timelineItems.forEach((item, index) => {
+      gsap.fromTo(
+        item,
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: index * 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 88%',
+            toggleActions: 'play none none none',
+          },
+        },
+      );
+    });
+
+    // Team card hover bio via GSAP for smoothness.
+    document.querySelectorAll('.team-card').forEach((card) => {
+      const bio = card.querySelector('.team-card__hover-bio');
+      if (!bio || !(card instanceof HTMLElement)) return;
+
+      card.addEventListener('mouseenter', () => {
+        gsap.to(bio, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(bio, { opacity: 0, duration: 0.22, ease: 'power2.in' });
+      });
+    });
+
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }
+
+  document.addEventListener('astro:page-load', initAboutMotion);
+  initAboutMotion();
+</script>
